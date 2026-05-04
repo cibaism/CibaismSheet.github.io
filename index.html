@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheatsheet Cibaism</title>
+    <!-- Fonts: Inter for UI, Fira Code for code blocks -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for modern, clean icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="topbar">
+            <div class="logo">
+                <i class="ph-fill ph-terminal-window"></i>
+                <h1>Cibaism<span>Sheet</span></h1>
+            </div>
+            
+            <div class="topbar-controls">
+                <div class="os-toggle">
+                    <button id="btnLinux" class="os-btn active"><i class="ph ph-linux-logo"></i> Linux</button>
+                    <button id="btnWindows" class="os-btn"><i class="ph ph-windows-logo"></i> Windows</button>
+                </div>
+                <div class="search-container">
+                    <i class="ph ph-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar comandos (ej. rubeus, impacket)..." autocomplete="off">
+                </div>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Sidebar / Configuration Panel -->
+            <aside class="config-panel">
+                <div class="panel-header">
+                    <i class="ph ph-sliders-horizontal"></i>
+                    <h2>Configuración</h2>
+                </div>
+                <div class="input-group">
+                    <label for="inputUser">User (pwneado)</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-user"></i>
+                        <input type="text" id="inputUser" placeholder="administrator">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="inputPassword">Password / Hash</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-lock-key"></i>
+                        <input type="text" id="inputPassword" placeholder="P@ssw0rd123!">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="inputDomain">Domain</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-globe"></i>
+                        <input type="text" id="inputDomain" placeholder="hackthebox.local">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="inputFqdn">Server IP / FQDN</label>
+                    <div class="input-wrapper">
+                        <i class="ph ph-desktop"></i>
+                        <input type="text" id="inputFqdn" placeholder="10.10.10.10">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <div class="commands-grid" id="commandsGrid">
+                    <!-- Cards will be injected here via JS -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="ph ph-check-circle"></i>
+        <span>Comando copiado!</span>
+    </div>
+
+    <script src="js/commands.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
